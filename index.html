@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>IELTS Reading: Saving the saiga | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.7;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .reading-panel p strong {
+            font-weight: 600;
+            color: #0b3b4f;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header a {
+            font-weight: 700;
+            color: #1f5068;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+            color: #0f3b4f;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        /* Notes inline input */
+        .summary-input {
+            display: inline-block;
+            width: 100px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 5px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44, 156, 110, 0.2);
+        }
+        .summary-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .truefalse-group {
+            margin-bottom: 18px;
+            background: #ffffff;
+            padding: 14px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 20px;
+            margin-left: 4px;
+            flex-wrap: wrap;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.5;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        .notes-block {
+            font-size: 0.8rem;
+            line-height: 1.7;
+        }
+        .notes-block p {
+            margin-bottom: 0.6rem;
+        }
+        .notes-block strong {
+            color: #0b3b4f;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel,
+            .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- LEFT: Reading Passage -->
+        <div class="reading-panel">
+            <div class="brand-header">
+                <i class="fas fa-graduation-cap"></i>
+                <a href="https://www.facebook.com/nvtielts/" target="_blank">Nguyễn Văn Thắng - Academic Hub</a>
+            </div>
+            <h1><i class="fas fa-paw"></i> SAVING THE SAIGA</h1>
+            <div class="passage-meta">
+                <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+                <span><i class="fas fa-question-circle"></i> Questions 1–13</span>
+            </div>
+
+            <p><strong>READING PASSAGE 1</strong></p>
+            <p><em>You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 1 below.</em></p>
+
+            <p><strong>Saving the saiga</strong></p>
+
+            <p>The saiga, a species of antelope native to Central Asia, once roamed the vast grasslands of this region in enormous herds, many millions strong. Regrettably, such spectacular sights are a thing of the past. Today, the saiga is largely confined to a single country: Kazakhstan. This country is estimated to be home to well over 90% of the global saiga population, with Russia, Mongolia and Uzbekistan accounting for the rest.</p>
+
+            <p>The saiga is perfectly adapted to the tough conditions of the remote wilderness of the steppes of Central Asia. One such adaptation is its bizarre bulbous nose, which enables the animal to survive the extreme seasonal temperature swings of the region. The swollen nostrils of the nose serve several purposes: they filter out dust and cool the blood during hot, dry summers, and they warm the cold air before it enters the saiga's lungs in winter. Other seasonal adaptations include a heavy winter coat that the saiga sheds when the weather warms up.</p>
+
+            <p>Despite these superb adaptations to harsh conditions, the saiga has no defence against the threats posed by humans. It was almost driven to extinction by hunters in the 19th century. Legal protection ensured its survival for a while, and numbers steadily recovered throughout most of the 20th century. But the respite was only temporary. In the ten years following the break-up of the former Soviet Union in 1991, over 95% of the global population was lost — one of the fastest examples of species loss ever recorded for a mammal.</p>
+
+            <p>The dramatic decline during this decade was due to illegal poaching on an industrial scale. Male saiga are a particular target, because their horns are highly prized by traditional medicine practitioners. Poaching reached epidemic levels after misguided conservationists tried to relieve the pressure on threatened African rhinos by actively encouraging the use of saiga horns in traditional medicine as an alternative to those of rhinos. Male saiga were almost wiped out, leading to a population crash from which the species has been struggling to recover ever since.</p>
+
+            <p>Another threat to the survival of the saiga is loss of habitat, as a result of agricultural expansion and human settlement. Physical barriers such as railways, pipelines and fences can block the seasonal migration routes of this transboundary species. In the worst cases, herds may starve to death after being trapped.</p>
+
+            <p>Then there is the risk of disease. In 2015, an outbreak of haemorrhagic septicaemia, caused by the normally harmless bacterium Pasteurella multocida, killed over 75% of the global adult saiga population in just three weeks. In 2017, 60% of the Mongolian saiga population — a subspecies found nowhere else in the world — was killed by a virus that spilled over from livestock. These so-called mass mortality events represent an unpredictable and serious threat to the species.</p>
+
+            <p>Climate change poses a further threat. Although well adapted to cold winters and hot summers, saiga struggle to cope with temperature extremes and unpredictable fluctuations in climate. Experts believe that unusually warm weather may have triggered the 2015 mass mortality event. The steppe region has also become increasingly arid in recent years, and many of the smaller streams that the species normally depended on have dried up and vanished.</p>
+
+            <p>Recent efforts to save the saiga have been spearheaded by the Altyn Dala Conservation Initiative, a project led by the Association for the Conservation of Biodiversity of Kazakhstan, working in partnership with the Kazakh government's Committee for Forestry and Wildlife, Frankfurt Zoological Society and Fauna and Flora, an international conservation charity. Its purpose is to protect and restore Kazakhstan's steppe, semi-desert and desert ecosystems and the many species they support, including the critically endangered saiga. In 2022 the United Nations recognised the initiative as a World Restoration Flagship project, an accolade reserved for the ten best examples of large-scale ecosystem restoration around the globe.</p>
+
+            <p>So, how many saiga are there now? By 2000, the global saiga population had hit an all-time low of just 21,000 individuals. There was some recovery in the first decade of the new millennium but this was then crushed by devastating mass mortality events that saw the loss of hundreds of thousands of the species. But thanks to the intervention of the Altyn Dala Conservation Initiative, the most recent episodes in the ongoing story of the saiga have been relatively uplifting. Three years ago, the Ustyurt Plateau population in Kazakhstan experienced its largest mass birth of saiga calves in many years. An aerial census two years ago recorded an estimated 842,000 saiga across Kazakhstan as a whole, and according to an aerial survey earlier this year, the saiga population in Kazakhstan now exceeds 1.9 million. The world's strangest-looking antelope remains critically endangered, but the direction of travel is positive.</p>
+        </div>
+
+        <!-- RIGHT: Quiz Panel -->
+        <div class="quiz-panel">
+            <div class="score-area">
+                <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+                <span class="score-badge" id="scoreDisplay">0 / 13</span>
+                <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+            </div>
+            <div id="quiz-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============ CORRECT ANSWERS ============
+        const correctAnswers = {
+            q1: "dust",
+            q2: "blood",
+            q3: "coat",
+            q4: "horns",
+            q5: "habitat",
+            q6: "routes",
+            q7: "streams",
+            q8: "FALSE",
+            q9: "FALSE",
+            q10: "TRUE",
+            q11: "NOT GIVEN",
+            q12: "TRUE",
+            q13: "NOT GIVEN"
+        };
+
+        function isAnswerCorrect(qId, userVal) {
+            if (!userVal && userVal !== 0) return false;
+            const expected = correctAnswers[qId];
+            // For note completion (q1–q7), case-insensitive trim compare
+            if (qId.startsWith('q') && parseInt(qId.replace('q', '')) <= 7) {
+                return userVal.trim().toLowerCase() === expected.toLowerCase();
+            }
+            return userVal === expected;
+        }
+
+        function getExplanation(questionNum, qId, userVal, correctVal) {
+            const explanations = {
+                1: "Paragraph 2: 'The swollen nostrils of the nose serve several purposes: they filter out <strong>dust</strong> and cool the blood…' → Answer: <strong>dust</strong>.",
+                2: "Paragraph 2: '… they filter out dust and cool the <strong>blood</strong> during hot, dry summers …' → Answer: <strong>blood</strong>.",
+                3: "Paragraph 2: 'Other seasonal adaptations include a heavy winter <strong>coat</strong> that the saiga sheds when the weather warms up.' → Answer: <strong>coat</strong>.",
+                4: "Paragraph 4: 'Male saiga are a particular target, because their <strong>horns</strong> are highly prized by traditional medicine practitioners.' → Answer: <strong>horns</strong>.",
+                5: "Paragraph 5: 'Another threat to the survival of the saiga is loss of <strong>habitat</strong>, as a result of agricultural expansion and human settlement.' → Answer: <strong>habitat</strong>.",
+                6: "Paragraph 5: 'Physical barriers such as railways, pipelines and fences can block the seasonal migration <strong>routes</strong> of this transboundary species.' → Answer: <strong>routes</strong>.",
+                7: "Paragraph 6: '… many of the smaller <strong>streams</strong> that the species normally depended on have dried up and vanished.' → Answer: <strong>streams</strong>.",
+                8: "Paragraph 1: 'Today, the saiga is largely confined to a single country: Kazakhstan. This country is estimated to be home to well over 90% of the global saiga population…' — not evenly distributed → <strong>FALSE</strong>.",
+                9: "Paragraph 3: 'Legal protection ensured its survival for a while, and numbers <strong>steadily recovered throughout most of the 20th century</strong>.' → not falling → <strong>FALSE</strong>.",
+                10: "Paragraph 4: 'Poaching reached epidemic levels after misguided conservationists tried to relieve the pressure on threatened African rhinos by actively encouraging the use of saiga horns…' — this had a significant effect → <strong>TRUE</strong>.",
+                11: "Paragraph 6 mentions 'unpredictable fluctuations in climate' as a threat to saiga, but <strong>does not compare</strong> Central Asia to other regions → <strong>NOT GIVEN</strong>.",
+                12: "Paragraph 7: 'Its purpose is to protect and restore Kazakhstan's steppe, semi-desert and desert ecosystems and the <strong>many species they support</strong>, including the critically endangered saiga.' → formed for many species → <strong>TRUE</strong>.",
+                13: "Paragraph 7 mentions UN recognition but <strong>does not mention</strong> additional international funding → <strong>NOT GIVEN</strong>."
+            };
+            return explanations[questionNum] || "Refer to the passage.";
+        }
+
+        // ============ STATE ============
+        let userAnswers = {
+            q1: "",
+            q2: "",
+            q3: "",
+            q4: "",
+            q5: "",
+            q6: "",
+            q7: "",
+            q8: "",
+            q9: "",
+            q10: "",
+            q11: "",
+            q12: "",
+            q13: ""
+        };
+        let submitted = false;
+
+        // ============ RENDER ============
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            if (!container) return;
+
+            // --- Questions 1–7: Notes completion ---
+            let notesHtml = `<div class="quiz-card">
+                <div class="section-title">📝 Questions 1–7</div>
+                <div class="instruction">
+                    <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                    Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br><br>
+                    Write your answers in boxes <strong>1–7</strong> on your answer sheet.
+                </div>
+                <div class="notes-block">
+                    <p><strong>The saiga</strong></p>
+                    <p><strong>Adaptations</strong><br>
+                    • has a large bulbous nose with swollen nostrils that:<br>
+                    &nbsp;&nbsp;– keep <span class="summary-input"><input type="text" id="note-1" placeholder="1" ${submitted ? 'disabled' : ''} value="${userAnswers.q1}"></span> out<br>
+                    &nbsp;&nbsp;– lower the temperature of its <span class="summary-input"><input type="text" id="note-2" placeholder="2" ${submitted ? 'disabled' : ''} value="${userAnswers.q2}"></span> in summer<br>
+                    &nbsp;&nbsp;– warm the air entering its lungs in winter<br>
+                    • grows a thick <span class="summary-input"><input type="text" id="note-3" placeholder="3" ${submitted ? 'disabled' : ''} value="${userAnswers.q3}"></span> in winter, which it loses in spring</p>
+
+                    <p><strong>Reasons for population decline</strong><br>
+                    • poaching, especially for the <span class="summary-input"><input type="text" id="note-4" placeholder="4" ${submitted ? 'disabled' : ''} value="${userAnswers.q4}"></span> of male saiga<br>
+                    • expansion of farms and settlements, causing reduction in the size of the saiga's <span class="summary-input"><input type="text" id="note-5" placeholder="5" ${submitted ? 'disabled' : ''} value="${userAnswers.q5}"></span><br>
+                    • loss of access to the <span class="summary-input"><input type="text" id="note-6" placeholder="6" ${submitted ? 'disabled' : ''} value="${userAnswers.q6}"></span> which they use for migration<br>
+                    • various forms of disease, leading to mass mortality events<br>
+                    • climate change, causing the disappearance of <span class="summary-input"><input type="text" id="note-7" placeholder="7" ${submitted ? 'disabled' : ''} value="${userAnswers.q7}"></span> which the saiga relied on</p>
+                </div>
+                <div id="exp-notes" class="explanation-box"></div>
+            </div>`;
+
+            // --- Questions 8–13: TRUE / FALSE / NOT GIVEN ---
+            let tfHtml = `<div class="quiz-card">
+                <div class="section-title">🔍 Questions 8–13</div>
+                <div class="instruction">
+                    <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in Reading Passage 1?<br><br>
+                    In boxes <strong>8–13</strong> on your answer sheet, write:<br><br>
+                    <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+                    <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+                    <strong>NOT GIVEN</strong> &nbsp; if there is no information on this
+                </div>`;
+
+            const tfStatements = {
+                8: "Today, numbers of saiga are distributed evenly across four nations in Central Asia: Kazakhstan, Russia, Mongolia and Uzbekistan.",
+                9: "For most of the 20th century, the population of saiga were falling.",
+                10: "Efforts to protect rhinos in Africa had a significant effect on saiga populations.",
+                11: "Unpredictable fluctuations in climate are threatening the wildlife of Central Asia more than in other parts of the world.",
+                12: "The Altyn Dala Conservation Initiative was formed for the benefit of a number of different animals.",
+                13: "The Altyn Dala Conservation Initiative's recognition as a World Restoration Flagship project attracted additional international funding for the scheme."
+            };
+
+            for (let i = 8; i <= 13; i++) {
+                const selected = userAnswers[`q${i}`] || "";
+                tfHtml += `<div class="truefalse-group" id="group-${i}">
+                    <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                    <div class="tf-options">
+                        <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                        <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                        <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                    </div>
+                    <div id="exp-${i}" class="explanation-box"></div>
+                </div>`;
+            }
+            tfHtml += `</div>`;
+
+            container.innerHTML = notesHtml + tfHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers &amp; Show Explanations</button>`;
+
+            // ---- Bind events if not submitted ----
+            if (!submitted) {
+                // Notes inputs (1–7)
+                for (let i = 1; i <= 7; i++) {
+                    const inp = document.getElementById(`note-${i}`);
+                    if (inp) {
+                        inp.addEventListener('input', (e) => {
+                            userAnswers[`q${i}`] = e.target.value.trim();
+                        });
+                    }
+                }
+                // TF radios (8–13)
+                for (let i = 8; i <= 13; i++) {
+                    const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                    radios.forEach(r => {
+                        r.addEventListener('change', (e) => {
+                            if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                        });
+                    });
+                }
+                const submitBtn = document.getElementById('submitQuizBtn');
+                if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+            } else {
+                // If submitted, show explanations immediately
+                evaluateQuiz();
+            }
+        }
+
+        // ============ EVALUATE ============
+        function evaluateQuiz() {
+            submitted = true;
+            let score = 0;
+            for (let i = 1; i <= 13; i++) {
+                if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+            }
+
+            // ---- Explanations for notes (1–7) ----
+            let notesExpl = `<strong>📝 Notes (1–7) results:</strong><br>`;
+            for (let i = 1; i <= 7; i++) {
+                const qid = `q${i}`;
+                const userVal = userAnswers[qid] || "(blank)";
+                const correct = correctAnswers[qid];
+                const ok = isAnswerCorrect(qid, userAnswers[qid]);
+                notesExpl += `<div>${i}. Your answer: "<strong>${userVal}</strong>" → ${ok ? '✅ Correct' : '❌ Incorrect'} (Expected: <strong>${correct}</strong>)</div>`;
+                notesExpl += `<div class="word-detail">💡 ${getExplanation(i, qid, userVal, correct)}</div>`;
+            }
+            const notesExpDiv = document.getElementById('exp-notes');
+            if (notesExpDiv) {
+                notesExpDiv.innerHTML = notesExpl;
+                notesExpDiv.classList.add('show');
+            }
+
+            // ---- Explanations for TF (8–13) ----
+            for (let i = 8; i <= 13; i++) {
+                const expDiv = document.getElementById(`exp-${i}`);
+                if (expDiv) {
+                    const userVal = userAnswers[`q${i}`] || "(not selected)";
+                    const correct = correctAnswers[`q${i}`];
+                    const ok = (userAnswers[`q${i}`] === correct);
+                    expDiv.innerHTML = `<strong>${ok ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} &nbsp;|&nbsp; Correct: <strong>${correct}</strong><br><br><strong>📖 Explanation:</strong> ${getExplanation(i, `q${i}`, userVal, correct)}`;
+                    expDiv.classList.add('show');
+                }
+            }
+
+            document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+            // Disable all inputs & buttons except Reset
+            document.querySelectorAll('input, button').forEach(el => {
+                if (el.id !== 'resetQuizBtn') el.disabled = true;
+            });
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.disabled = true;
+        }
+
+        // ============ RESET ============
+        function resetAll() {
+            submitted = false;
+            userAnswers = {
+                q1: "",
+                q2: "",
+                q3: "",
+                q4: "",
+                q5: "",
+                q6: "",
+                q7: "",
+                q8: "",
+                q9: "",
+                q10: "",
+                q11: "",
+                q12: "",
+                q13: ""
+            };
+            renderQuiz();
+            document.getElementById('scoreDisplay').innerText = "0 / 13";
+        }
+
+        document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+
+        // Initial render
+        renderQuiz();
+    </script>
+</body>
+</html>
